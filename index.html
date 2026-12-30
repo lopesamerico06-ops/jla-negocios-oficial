@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JLA NEGÓCIOS E OUTROS — Simule sem pagar nada</title>
+<meta name="description" content="JLA Negócios e Outros indica canais oficiais de crédito, FGTS, cashback, corretoras gratuitas e investimentos. Simule sem pagar nada. Sem promessa de aprovação. Maiores de 18 anos.">
+<meta property="og:title" content="JLA NEGÓCIOS E OUTROS — Simule sem pagar nada">
+<meta property="og:description" content="Crédito, FGTS, cashback e investimentos pelos canais oficiais. A JLA indica, a instituição decide. Sem promessa de aprovação.">
+<meta property="og:type" content="website">
+<style>
+:root{--navy:#0b1220;--navy2:#111c33;--gold:#f5c542;--green:#16a34a;--ink:#14213d;--muted:#c9d4e6;--line:#e2e8f0}
+*{box-sizing:border-box} html{scroll-behavior:smooth}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--navy);color:#f4f7fb;line-height:1.55}
+a{color:inherit} img{max-width:100%}
+.topbar{position:sticky;top:0;z-index:50;background:rgba(11,18,32,.92);backdrop-filter:blur(10px);border-bottom:1px solid #ffffff22}
+.topbar .in{max-width:1120px;margin:auto;padding:12px 18px;display:flex;gap:14px;align-items:center;justify-content:space-between}
+.logo{font-weight:950;letter-spacing:.02em} .logo b{color:var(--gold)}
+.nav{display:flex;gap:14px;font-size:14px;flex-wrap:wrap} .nav a{text-decoration:none;color:var(--muted)} .nav a:hover{color:#fff}
+.hero{position:relative;overflow:hidden;background:linear-gradient(100deg,rgba(11,18,32,.96) 20%,rgba(11,18,32,.72)),url('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1600&q=80') center/cover}
+.hero .in{max-width:1120px;margin:auto;padding:56px 18px 44px;display:grid;grid-template-columns:1.15fr .85fr;gap:28px;align-items:start}
+.pill{display:inline-block;background:var(--gold);color:#111;font-weight:850;border-radius:999px;padding:7px 13px;font-size:13px}
+h1{font-size:clamp(36px,6vw,62px);line-height:1.02;margin:18px 0 12px} h1 .g{color:var(--gold)}
+.lead{font-size:19px;color:var(--muted);max-width:620px}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.btn{display:inline-block;text-align:center;text-decoration:none;border:0;border-radius:14px;padding:14px 18px;background:var(--green);color:#fff;font-weight:850;cursor:pointer;font-size:16px}
+.btn.gold{background:var(--gold);color:#111} .btn.ghost{background:#ffffff14;border:1px solid #ffffff44;color:#fff}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:28px;max-width:620px}
+.stat{background:#ffffff12;border:1px solid #ffffff26;border-radius:16px;padding:14px} .stat b{font-size:26px;display:block;color:var(--gold)} .stat span{font-size:13px;color:var(--muted)}
+.formcard{background:#fff;color:var(--ink);border-radius:24px;padding:24px;box-shadow:0 24px 70px rgba(0,0,0,.45)}
+.formcard h2{margin:0 0 6px;font-size:28px} .formcard p{color:#475569}
+label{display:block;font-weight:700;margin:15px 0 6px}
+input,select{width:100%;padding:14px;border:1.5px solid #cbd5e1;border-radius:12px;font-size:16px;background:#fff;color:var(--ink)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.check{display:flex;gap:10px;align-items:flex-start;font-weight:500;font-size:14px;color:#334155} .check input{width:auto;margin-top:4px}
+.formcard .btn{width:100%;margin-top:16px}
+.note,.warn{border-radius:14px;padding:13px 15px;margin-top:14px;font-size:14px}
+.note{background:#ecfdf5;border:1px solid #86efac;color:#14532d} .warn{background:#fff7ed;border:1px solid #fdba74;color:#7c2d12}
+main{max-width:1120px;margin:auto;padding:10px 18px 50px}
+.trust{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:26px 0}
+.trust div{background:var(--navy2);border:1px solid #ffffff1f;border-radius:18px;padding:16px} .trust b{color:var(--gold)} .trust p{color:var(--muted);font-size:14px;margin:6px 0 0}
+.sec{margin-top:42px} .shead h2{font-size:clamp(26px,4vw,38px);margin:0} .shead p{color:var(--muted);max-width:780px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;margin-top:18px}
+.card{background:#fff;color:var(--ink);border-radius:22px;overflow:hidden;box-shadow:0 16px 44px rgba(0,0,0,.32);display:flex;flex-direction:column}
+.encarte{position:relative;min-height:132px;color:#fff;padding:20px;overflow:hidden}
+.encarte:after{content:"";position:absolute;width:210px;height:210px;border:34px solid #ffffff2b;border-radius:50%;right:-70px;top:-90px}
+.ini{font-size:52px;font-weight:950;letter-spacing:-.03em;text-shadow:0 4px 20px rgba(0,0,0,.3)}
+.ico{position:absolute;right:20px;bottom:16px;width:42px;height:42px;opacity:.95;z-index:1} .ico svg{width:100%;height:100%}
+.badge{position:absolute;top:16px;right:16px;z-index:2;font-size:11px;font-weight:950;letter-spacing:.06em;border-radius:999px;padding:5px 10px;background:#dcfce7;color:#166534}
+.badge.wait{background:#fef3c7;color:#92400e} .badge.skip{background:#e2e8f0;color:#475569}
+.cbody{padding:18px;display:flex;flex-direction:column;gap:8px;flex:1} .cbody h3{margin:0;font-size:21px} .cbody p{margin:0;color:#475569}
+.meta{font-size:14px;background:#f8fafc;border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.btns{margin-top:auto;display:grid;gap:10px;padding-top:8px} .btns .btn{background:var(--ink)} .btns .btn:hover{background:var(--green)}
+.disc{font-size:12px!important;color:#64748b!important}
+.tools{background:#fff;color:var(--ink);border-radius:22px;padding:20px;margin-top:34px}
+.tools h2{margin-top:0} .chips{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}
+.chip{border:1.5px solid #cbd5e1;background:#fff;color:var(--ink);border-radius:999px;padding:9px 14px;font-weight:750;cursor:pointer}
+.chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+#empty{display:none;color:#475569;margin-top:14px}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:18px}
+.step{background:#fff;color:var(--ink);border-radius:20px;padding:18px} .num{width:36px;height:36px;border-radius:50%;background:var(--gold);font-weight:950;display:flex;align-items:center;justify-content:center}
+.step p{color:#475569}
+.legal{background:#fff;color:var(--ink);border-radius:24px;padding:26px;margin-top:42px} .legal p{color:#334155}
+footer{border-top:1px solid #ffffff22} footer .in{max-width:1120px;margin:auto;padding:30px 18px 44px;color:var(--muted);font-size:14px}
+.social{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0} .social a{text-decoration:none;border:1px solid #ffffff33;border-radius:999px;padding:8px 13px;color:#fff}
+.floatwa{position:fixed;right:16px;bottom:16px;z-index:60;background:#22c55e;color:#fff;text-decoration:none;font-weight:900;border-radius:999px;padding:14px 18px;box-shadow:0 14px 34px rgba(0,0,0,.4)}
+@media(max-width:860px){.hero .in{grid-template-columns:1fr;padding-top:38px}.trust,.steps{grid-template-columns:1fr 1fr}.nav{display:none}}
+@media(max-width:540px){.grid2,.stats,.trust,.steps{grid-template-columns:1fr}.grid{grid-template-columns:1fr}}
+
+</style>
+</head>
+<body>
+<header class="topbar"><div class="in">
+<div class="logo">JLA <b>NEGÓCIOS</b> E OUTROS</div>
+<nav class="nav"><a href="#solicitar">Solicitar</a><a href="#instituicoes">Instituições</a><a href="#legal">Legalidade</a><a href="https://is.gd/jlanegocios" target="_blank" rel="noopener">Loja oficial</a></nav>
+</div></header>
+
+<div class="hero"><div class="in">
+<div>
+<span class="pill">Jhonathan Lopes Américo — JLA NEGÓCIOS E OUTROS</span>
+<h1>Simule <span class="g">sem pagar nada</span></h1>
+<p class="lead">Empréstimo, FGTS, consignado, cartão, cashback e investimentos — pelos canais oficiais de cada instituição. A JLA indica, a instituição analisa e decide. <strong>Sem promessa de aprovação.</strong> Maiores de 18 anos.</p>
+<div class="cta">
+<a class="btn gold" href="https://is.gd/jlanegocios" target="_blank" rel="noopener">🛒 Loja oficial JLA</a>
+<a class="btn ghost" href="https://chat.whatsapp.com/GuxktMiqsMME8ND1HYLu7q" target="_blank" rel="noopener">Grupo de ofertas no WhatsApp</a>
+</div>
+<div class="stats">
+<div class="stat"><b>10</b><span>contratos ativos</span></div>
+<div class="stat"><b>5</b><span>aguardando aprovação</span></div>
+<div class="stat"><b>R$ 0</b><span>cliente paga à JLA</span></div>
+</div>
+<p style="color:var(--muted);font-size:14px">Transparência: alguns links são de afiliado/indicação. Se você contratar pelo link, a instituição pode pagar comissão à JLA, sem custo extra pra você. Crédito é dívida; limite de cartão não é dinheiro em caixa.</p>
+</div>
+
+<section class="formcard" id="solicitar" aria-label="Solicitar empréstimo ou cartão">
+<h2>Solicite direto no banco</h2>
+<p>Escolha o que você quer. Depois aparecem as opções de bancos e instituições: você clica, vai para a página oficial deles e digita seu CPF lá, de novo, para eles analisarem se aprovam.</p>
+<button class="btn" type="button" id="btnEmprestimo">Solicitar empréstimo →</button>
+<button class="btn gold" type="button" id="btnCartao" style="margin-top:12px">Solicitar cartão →</button>
+<div class="note"><strong>Nenhum dado seu vem para a JLA.</strong> Esta página não pede nome, WhatsApp, e-mail nem CPF. A Janaína não recebe e não guarda seus dados — ela só avisa a JLA se o funil fechou ou não, para controle de comissão, sem informação pessoal sua.</div>
+<div class="warn"><strong>Segurança:</strong> CPF, documentos e contrato só na página/app oficial do banco que você escolher. A JLA nunca pede senha de banco e nunca cobra taxa antecipada pra liberar crédito. Se pedirem, não digite e não pague.</div>
+</section>
+</div></div>
+
+<main>
+<div class="trust">
+<div><b>1 · Você escolhe</b><p>Empréstimo ou cartão, nos dois botões acima. Nenhum dado nesta página.</p></div>
+<div><b>2 · Você escolhe o banco</b><p>Múltiplas opções aparecem; você clica na que quiser.</p></div>
+<div><b>3 · CPF só no banco</b><p>Você digita seu CPF de novo na página oficial; o banco analisa e decide.</p></div>
+<div><b>4 · Você compara</b><p>CET, parcela, total e prazo antes de contratar qualquer crédito.</p></div>
+</div>
+
+<div id="instituicoes" hidden>
+<section class="tools" aria-label="Buscar instituições">
+<h2 id="tituloOpcoes">🔎 Escolha o banco / instituição</h2>
+<p style="color:#475569">Clique numa opção para ir direto à página oficial dela e digitar seu CPF lá. Sem logo falso e sem link inventado: opção ainda sem link oficial aparece marcada como pendente, sem botão.</p>
+<input id="busca" type="search" placeholder="Buscar: FGTS, cashback, corretora, Foxbit..." aria-label="Buscar instituição">
+<div class="chips" id="chips">
+<button class="chip on" data-f="todos">Todos</button>
+<button class="chip" data-f="credito">Crédito/FGTS</button>
+<button class="chip" data-f="contas">Contas/Carteiras</button>
+<button class="chip" data-f="cashback">Cashback</button>
+<button class="chip" data-f="pendentes">Pendentes</button>
+<button class="chip" data-f="corretoras">Corretoras</button>
+<button class="chip" data-f="cripto">Cripto</button>
+<button class="chip" data-f="seguro">Seguro de vida</button>
+<button class="chip" data-f="investimentos">Investimentos</button>
+<button class="chip" data-f="pulados">Pulados</button>
+</div>
+<p id="empty">Nenhuma instituição encontrada com esse filtro. Limpe a busca para ver todas.</p>
+</section>
+<section class="sec" id="ativos"><div class="shead"><h2>✅ Contratos ativos</h2><p>Links oficiais JLA já gerados e verificados até 27/12/2026. Valores mudam por campanha — confira no app/site oficial no dia.</p></div><div class="grid"><article class="card" data-cat="credito" data-search="up.p — antecipação fgts antecipação do saque-aniversário fgts direto na up.p, sem pagar nada para simular. indicação jla: r$ 50 por fechamento, até 10 indicações. análise e condições são da up.p.">
+<div class="encarte" style="background:linear-gradient(135deg,#0f766e,#22c55e)"><span class="ini">Up</span><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M16 7c-.8-1.2-2.3-2-4-2-2.4 0-4 1.3-4 3.2 0 4.4 8.4 2.4 8.4 6.3 0 1.9-1.9 3.5-4.4 3.5-1.8 0-3.4-.8-4.2-2.1"/></svg></span><span class="badge ok">ATIVO</span></div>
+<div class="cbody"><h3>Up.p — Antecipação FGTS</h3><p>Antecipação do saque-aniversário FGTS direto na Up.p, sem pagar nada para simular.</p><p class="meta">Indicação JLA: R$ 50 por fechamento, até 10 indicações. Análise e condições são da Up.p.</p><div class="btns"><a class="btn" href="https://upp.com.br/?m=rvy6w9" target="_blank" rel="noopener sponsored">Simular na Up.p →</a></div><p class="disc">Link de divulgação/afiliado JLA — comissão sem custo extra pra você.</p></div></article><article class="card" data-cat="contas" data-search="remessa online via lomadee envio de dinheiro para o exterior pelo canal oficial, com câmbio e taxas mostrados antes de fechar. conta lomadee e canal whatsapp ativos; saque mínimo r$ 5.">
+<div class="encarte" style="background:linear-gradient(135deg,#f97316,#f43f5e)"><span class="ini">RO</span><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3z"/></svg></span><span class="badge ok">ATIVO</span></div>
+<div class="cbody"><h3>Remessa Online via Lomadee</h3><p>Envio de dinheiro para o exterior pelo canal oficial, com câmbio e taxas mostrados antes de fechar.</p><p class="meta">Conta Lomadee e canal WhatsApp ativos; saque mínimo R$ 5.</p><div class="btns"><a class="btn" href="https://lmdee.link/Cdawl9mfxfZ9" target="_blank" rel="noopener sponsored">Conhecer a Remessa Online →</a></div><p class="disc">Link de divulgação/afiliado JLA — comissão sem custo extra pra você.</p></div></article><article class="card" data-cat="contas" data-search="mercado pago — convide e ganhe / point conta, cartão e maquininha point pelo convite oficial. valores “até” e condicionais por campanha — confirme no app antes de contar com número.">
+<div class="encarte" style="background:linear-gradient(135deg,#009ee3,#2563eb)"><span class="ini">MP</span><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h18M3 7v10h18V7M3 7l2-3h14l2 3M7 15h4"/></svg></span><span class="badge ok">ATIVO</span></div>
+<div class="cbody"><h3>Mercado Pago — Convide e Ganhe / Point</h3><p>Conta, cartão e maquininha Point pelo convite oficial.</p><p class="meta">Valores “até” e condicionais por campanha — confirme no app antes de contar com número.</p><div class="btns"><a class="btn" href="https://mpago.li/1VADc4H" target="_blank" rel="noopener sponsored">Abrir convite Mercado Pago →</a></div><p class="disc">Link de divulgação/afiliado JLA — comissão sem custo extra pra você.</p></div></article><article class="card" data-cat="contas" data-search="mercado pago — convite pessoal do app convite pessoal para usar o app mercado pago. valor não confirmado — sem promessa de bônus.">
+<div class="encarte" style="background:linear-gradient(135deg,#38bdf8,#1d4ed8)"><span class="ini">MP</span><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 2h10v20H7zM11 18h2"/></svg></span><span class="badge ok">ATIVO</span></div>
+<div class="cbody"><h3>Mercado Pago — Convite pessoal do app</h3><p>Convite pessoal para usar o app Mercado Pago.</p><p class="meta">Valor não confirmado — sem promessa de bônus.</p><div class="btns"><a class="btn" href="https://mpago.li/1BnmFXo" target="_blank" rel="noopener sponsored">Abrir convite pessoal →</a></div><p class="disc">Link de divulgação/afiliado JLA — comissão sem custo extra pra você.</p></div></article><article class="card" data-cat="contas" data-search="recargapay carteira digital e cartão pelo app oficial. campanha de cashback por indicação encerrou em 13/08/2026 — sem promessa de bônus, aprovação ou limite.">
+<div class="encarte" style="background:linear-gradient(135deg,#7c3aed,#db2777)"><span class="ini">RP</span><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 2h10v20H7zM11 18h2"/></svg></span><span class="badge ok">ATIVO</span></div>
+<div class="cbody"><h3>RecargaPay</h3><p>Carteira digital e cartão pelo app oficial.</p><p class="meta">Campanha de cashback por indicação encerrou em 13/08/2026 — sem promessa de bônus, aprovação ou limite.</p><div class="btns"><a class="btn" href="https://recargapay.com.br/r/amejho850-LNN" target="_blank" rel="noopener sponsored">Abrir convite RecargaPay →</a></div><p class="disc">Link de divulgação/afiliado JLA — comissão sem custo extra pra você.</p></div></article><article class="card" data-cat="cashback" data-search="ganhe de volta cashback em compras online; amigo indicado ganha bônus de cadastro conforme o regulamento. jla recebe 10% do cashback do indicado; resgate mínimo r$ 15.">
+<div class="encarte" style="background:linear-gradient(135deg,#16a34a,#84cc16)"><span class="ini">GV</span><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1 13H6L5 8zM9 8V6a3 3 0 0 1 6 0v2"/></svg></span><span class="badge ok">ATIVO</span></div>
+<div class="cbody"><h3>Ganhe de Volta</h3><p>Cashback em compras online; amigo indicado ganha bônus de cadastro conforme o regulamento.</p><p class="meta">JLA recebe 10% do cashback do indicado; resgate mínimo R$ 15.</p><div class="btns"><a class="btn" href="https://www.ganhedevolta.com.br/ind/1094156" target="_blank" rel="noopener sponsored">Entrar no Ganhe de Volta →</a></div><p class="disc">Link de divulgação/afiliado JLA — comissão sem custo extra pra você.</p></div></article><article class="card" data-cat="cashback" data-search="mycashback cashback em lojas parceiras pelo convite oficial. ativo; r$ 5 pendente registrado em 26/12/2026.">
+<div class="encarte" style="background:linear-gradient(135deg,#db2777,#f97316)"><span class="ini">MC</span><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1 13H6L5 8zM9 8V6a3 3 0 0 1 6 0v2"/></svg></span><span class="badge ok">ATIVO</span></div>
+<div class="cbody"><h3>MyCashback</h3><p>Cashback em lojas parceiras pelo convite oficial.</p><p class="meta">Ativo; R$ 5 pendente registrado em 26/12/2026.</p><div class="btns"><a class="btn" href="https://www.mycashback.com.br/?uref=u08QM1" target="_blank" rel="noopener sponsored">Entrar no MyCashback →</a></div><p class="disc">Link de divulgação/afiliado JLA — comissão sem custo extra pra você.</p></div></article><article class="card" data-cat="cashback" data-search="shein afiliados programa de afiliados shein com instagram @lopesamerico06 autorizado. saldo r$ 2 registrado; saque mínimo r$ 100. link de produto é gerado no painel, por peça aprovada.">
+<div class="encarte" style="background:linear-gradient(135deg,#111827,#6b7280)"><span class="ini">SH</span><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1 13H6L5 8zM9 8V6a3 3 0 0 1 6 0v2"/></svg></span><span class="badge ok">ATIVO</span></div>
+<div class="cbody"><h3>SHEIN Afiliados</h3><p>Programa de afiliados SHEIN com Instagram @lopesamerico06 autorizado.</p><p class="meta">Saldo R$ 2 registrado; saque mínimo R$ 100. Link de produto é gerado no painel, por peça aprovada.</p><p class="disc">Sem botão ainda: entra aqui só com link oficial confirmado.</p></div></article><article class="card" data-cat="cashback" data-search="zoom cashback cashback zoom com conta ativa. saldo r$ 0; resgate sem mínimo e sem taxa; saldo aprovado vale 3 meses. sem link de indicação.">
+<div class="encarte" style="background:linear-gradient(135deg,#f59e0b,#ef4444)"><span class="ini">ZO</span><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1 13H6L5 8zM9 8V6a3 3 0 0 1 6 0v2"/></svg></span><span class="badge ok">ATIVO</span></div>
+<div class="cbody"><h3>Zoom Cashback</h3><p>Cashback Zoom com conta ativa.</p><p class="meta">Saldo R$ 0; resgate sem mínimo e sem taxa; saldo aprovado vale 3 meses. Sem link de indicação.</p><p class="disc">Sem botão ainda: entra aqui só com link oficial confirmado.</p></div></article><article class="card" data-cat="cashback" data-search="cuponeria cupons e cashback com conta ativa. saldo r$ 5; vouchers a partir de r$ 10; validade de 730 dias sem resgate. link pessoal a pegar no app.">
+<div class="encarte" style="background:linear-gradient(135deg,#0891b2,#22c55e)"><span class="ini">CU</span><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1 13H6L5 8zM9 8V6a3 3 0 0 1 6 0v2"/></svg></span><span class="badge ok">ATIVO</span></div>
+<div class="cbody"><h3>Cuponeria</h3><p>Cupons e cashback com conta ativa.</p><p class="meta">Saldo R$ 5; vouchers a partir de R$ 10; validade de 730 dias sem resgate. Link pessoal a pegar no app.</p><p class="disc">Sem botão ainda: entra aqui só com link oficial confirmado.</p></div></article></div></section><section class="sec" id="pendentes"><div class="shead"><h2>⏳ Pendentes — aguardando aprovação</h2><p>Já encaminhados, ainda sem link para divulgar. Nada aqui é promessa: botão só entra depois da aprovação e do link oficial.</p></div><div class="grid"><article class="card" data-cat="pendentes" data-search="credconfia conecta crédito clt, aposentado/pensionista, servidor público, garantia de veículo e antecipação fgts. cadastro pf enviado em 26/12/2026 — protocolo cc-2026-000044, em análise.">
+<div class="encarte" style="background:linear-gradient(135deg,#0f766e,#164e63)"><span class="ini">CC</span><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 5-3.2 8.4-7 10-3.8-1.6-7-5-7-10V6l7-3zM9 12l2 2 4-4"/></svg></span><span class="badge wait">PENDENTE</span></div>
+<div class="cbody"><h3>CredConfia Conecta</h3><p>Crédito CLT, aposentado/pensionista, servidor público, garantia de veículo e antecipação FGTS.</p><p class="meta">Cadastro PF enviado em 26/12/2026 — protocolo CC-2026-000044, em análise.</p><p class="disc">Sem botão ainda: entra aqui só com link oficial confirmado.</p></div></article><article class="card" data-cat="pendentes" data-search="admitad rede cpa com campanhas financeiras de várias instituições. conta criada (brasil/brl) e verificação enviada; confirmar painel/catálogo antes de gerar links. saque mínimo registrado: r$ 100.">
+<div class="encarte" style="background:linear-gradient(135deg,#334155,#0ea5e9)"><span class="ini">AD</span><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3z"/></svg></span><span class="badge wait">PENDENTE</span></div>
+<div class="cbody"><h3>Admitad</h3><p>Rede CPA com campanhas financeiras de várias instituições.</p><p class="meta">Conta criada (Brasil/BRL) e verificação enviada; confirmar painel/catálogo antes de gerar links. Saque mínimo registrado: R$ 100.</p><p class="disc">Sem botão ainda: entra aqui só com link oficial confirmado.</p></div></article><article class="card" data-cat="pendentes" data-search="actionpay rede cpa com campanhas de bancos e finanças. cadastro registrado em 27/12/2026, aguardando confirmação de e-mail, fonte de tráfego e campanhas.">
+<div class="encarte" style="background:linear-gradient(135deg,#7c2d12,#f59e0b)"><span class="ini">AP</span><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg></span><span class="badge wait">PENDENTE</span></div>
+<div class="cbody"><h3>Actionpay</h3><p>Rede CPA com campanhas de bancos e finanças.</p><p class="meta">Cadastro registrado em 27/12/2026, aguardando confirmação de e-mail, fonte de tráfego e campanhas.</p><p class="disc">Sem botão ainda: entra aqui só com link oficial confirmado.</p></div></article><article class="card" data-cat="pendentes" data-search="cash certo parceiros consignado inss/servidor, crédito do trabalhador (clt), fgts, pix no cartão e garantia. mensagem enviada ao canal oficial em 27/12/2026, aguardando resposta se aceita pf sem cnpj, comissão, prazo e estorno.">
+<div class="encarte" style="background:linear-gradient(135deg,#065f46,#14b8a6)"><span class="ini">CA</span><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M16 7c-.8-1.2-2.3-2-4-2-2.4 0-4 1.3-4 3.2 0 4.4 8.4 2.4 8.4 6.3 0 1.9-1.9 3.5-4.4 3.5-1.8 0-3.4-.8-4.2-2.1"/></svg></span><span class="badge wait">PENDENTE</span></div>
+<div class="cbody"><h3>Cash Certo Parceiros</h3><p>Consignado INSS/servidor, Crédito do Trabalhador (CLT), FGTS, Pix no cartão e garantia.</p><p class="meta">Mensagem enviada ao canal oficial em 27/12/2026, aguardando resposta se aceita PF sem CNPJ, comissão, prazo e estorno.</p><p class="disc">Sem botão ainda: entra aqui só com link oficial confirmado.</p></div></article><article class="card" data-cat="pendentes" data-search="beme invest indicação de consignado/fgts/clt mapeada para a jla. estacionada: formulário em desenvolvimento e sem tabela/prazo publicados. rever quando sair do desenvolvimento.">
+<div class="encarte" style="background:linear-gradient(135deg,#581c87,#a855f7)"><span class="ini">BE</span><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg></span><span class="badge wait">PENDENTE</span></div>
+<div class="cbody"><h3>Beme Invest</h3><p>Indicação de consignado/FGTS/CLT mapeada para a JLA.</p><p class="meta">Estacionada: formulário em desenvolvimento e sem tabela/prazo publicados. Rever quando sair do desenvolvimento.</p><p class="disc">Sem botão ainda: entra aqui só com link oficial confirmado.</p></div></article></div></section><section class="sec" id="corretoras"><div class="shead"><h2>📈 Corretoras gratuitas</h2><p>Corretagem zero nos produtos comuns — confirme a tabela vigente no site oficial. Taxas da B3 e IR sobre lucro continuam existindo.</p></div><div class="grid"><article class="card" data-cat="corretoras" data-search="clear conta grátis, corretagem e custódia zero, sem depósito mínimo para abrir. cadastro aberto em 27/12/2026, aguardando o responsável concluir na tela oficial.">
+<div class="encarte" style="background:linear-gradient(135deg,#f97316,#facc15)"><span class="ini">CL</span><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg></span><span class="badge wait">EM CADASTRO</span></div>
+<div class="cbody"><h3>Clear</h3><p>Conta grátis, corretagem e custódia zero, sem depósito mínimo para abrir.</p><p class="meta">Cadastro aberto em 27/12/2026, aguardando o responsável concluir na tela oficial.</p><p class="disc">Sem botão ainda: entra aqui só com link oficial confirmado.</p></div></article><article class="card" data-cat="corretoras" data-search="inter conta grátis, cartão sem anuidade e corretora sem corretagem/custódia em ações. cadastro aberto; dados só na tela oficial do inter.">
+<div class="encarte" style="background:linear-gradient(135deg,#f97316,#ea580c)"><span class="ini">IN</span><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8M5 10v11h14V10"/></svg></span><span class="badge wait">EM CADASTRO</span></div>
+<div class="cbody"><h3>Inter</h3><p>Conta grátis, cartão sem anuidade e corretora sem corretagem/custódia em ações.</p><p class="meta">Cadastro aberto; dados só na tela oficial do Inter.</p><p class="disc">Sem botão ainda: entra aqui só com link oficial confirmado.</p></div></article><article class="card" data-cat="corretoras" data-search="nuinvest / nubank conta grátis com rendimento de 100% do cdi na conta e investimentos no app. cadastro aberto, segue no app oficial.">
+<div class="encarte" style="background:linear-gradient(135deg,#820ad1,#c026d3)"><span class="ini">NU</span><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 2h10v20H7zM11 18h2"/></svg></span><span class="badge wait">EM CADASTRO</span></div>
+<div class="cbody"><h3>NuInvest / Nubank</h3><p>Conta grátis com rendimento de 100% do CDI na conta e investimentos no app.</p><p class="meta">Cadastro aberto, segue no app oficial.</p><p class="disc">Sem botão ainda: entra aqui só com link oficial confirmado.</p></div></article><article class="card" data-cat="corretoras" data-search="ágora corretora do grupo bradesco, na fila de cadastro gratuito. ainda não iniciada — um cadastro de cada vez, com o responsável presente.">
+<div class="encarte" style="background:linear-gradient(135deg,#0ea5e9,#1e3a8a)"><span class="ini">ÁG</span><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg></span><span class="badge wait">NA FILA</span></div>
+<div class="cbody"><h3>Ágora</h3><p>Corretora do grupo Bradesco, na fila de cadastro gratuito.</p><p class="meta">Ainda não iniciada — um cadastro de cada vez, com o responsável presente.</p><p class="disc">Sem botão ainda: entra aqui só com link oficial confirmado.</p></div></article><article class="card" data-cat="corretoras" data-search="toro conta na santander corretora. pulada: documentos não aceitos, segundo o responsável. não insistir; rever só se ele pedir.">
+<div class="encarte" style="background:linear-gradient(135deg,#64748b,#334155)"><span class="ini">TO</span><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg></span><span class="badge skip">PULADO</span></div>
+<div class="cbody"><h3>Toro</h3><p>Conta na Santander Corretora.</p><p class="meta">Pulada: documentos não aceitos, segundo o responsável. Não insistir; rever só se ele pedir.</p><p class="disc">Sem botão ainda: entra aqui só com link oficial confirmado.</p></div></article><article class="card" data-cat="corretoras" data-search="rico corretora de investimentos mapeada na fila gratuita. pulada/bloqueada na verificação; sem cadastro.">
+<div class="encarte" style="background:linear-gradient(135deg,#64748b,#111827)"><span class="ini">RI</span><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg></span><span class="badge skip">PULADO</span></div>
+<div class="cbody"><h3>Rico</h3><p>Corretora de investimentos mapeada na fila gratuita.</p><p class="meta">Pulada/bloqueada na verificação; sem cadastro.</p><p class="disc">Sem botão ainda: entra aqui só com link oficial confirmado.</p></div></article></div></section><section class="sec" id="cripto"><div class="shead"><h2>🪙 Criptomoedas — comparação</h2><p>Nenhum cadastro feito. Cripto oscila forte, não tem FGC e as plataformas aguardam autorização definitiva do Banco Central.</p></div><div class="grid"><article class="card" data-cat="cripto" data-search="foxbit brasileira, conta e saque em reais grátis, sem anuidade. taxa de negociação em torno de 0,50% (ordem a mercado, nível inicial). confirmar no site oficial.">
+<div class="encarte" style="background:linear-gradient(135deg,#f59e0b,#b45309)"><span class="ini">FO</span><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v10M15 9.5c-.6-1-1.7-1.5-3-1.5-1.7 0-3 .9-3 2.2 0 3 6 1.7 6 4.3 0 1.3-1.3 2.5-3 2.5-1.3 0-2.4-.5-3-1.5"/></svg></span><span class="badge ok">RECOMENDADA</span></div>
+<div class="cbody"><h3>Foxbit</h3><p>Brasileira, conta e saque em reais grátis, sem anuidade.</p><p class="meta">Taxa de negociação em torno de 0,50% (ordem a mercado, nível inicial). Confirmar no site oficial.</p><p class="disc">Sem botão ainda: entra aqui só com link oficial confirmado.</p></div></article><article class="card" data-cat="cripto" data-search="mercado bitcoin maior corretora cripto brasileira mapeada. cobra r$ 46,80/ano de plataforma + cerca de 0,70% por operação.">
+<div class="encarte" style="background:linear-gradient(135deg,#2563eb,#0f172a)"><span class="ini">MB</span><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v10M15 9.5c-.6-1-1.7-1.5-3-1.5-1.7 0-3 .9-3 2.2 0 3 6 1.7 6 4.3 0 1.3-1.3 2.5-3 2.5-1.3 0-2.4-.5-3-1.5"/></svg></span><span class="badge wait">MAPEADA</span></div>
+<div class="cbody"><h3>Mercado Bitcoin</h3><p>Maior corretora cripto brasileira mapeada.</p><p class="meta">Cobra R$ 46,80/ano de plataforma + cerca de 0,70% por operação.</p><p class="disc">Sem botão ainda: entra aqui só com link oficial confirmado.</p></div></article><article class="card" data-cat="cripto" data-search="binance taxa menor, cerca de 0,10%, porém estrangeira. suporte e resolução de problema são mais difíceis.">
+<div class="encarte" style="background:linear-gradient(135deg,#eab308,#713f12)"><span class="ini">BI</span><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v10M15 9.5c-.6-1-1.7-1.5-3-1.5-1.7 0-3 .9-3 2.2 0 3 6 1.7 6 4.3 0 1.3-1.3 2.5-3 2.5-1.3 0-2.4-.5-3-1.5"/></svg></span><span class="badge wait">MAPEADA</span></div>
+<div class="cbody"><h3>Binance</h3><p>Taxa menor, cerca de 0,10%, porém estrangeira.</p><p class="meta">Suporte e resolução de problema são mais difíceis.</p><p class="disc">Sem botão ainda: entra aqui só com link oficial confirmado.</p></div></article><article class="card" data-cat="cripto" data-search="nubank cripto compra de cripto dentro do app nubank — o mais simples, não o mais barato. taxa de 0,6% a 0,8%.">
+<div class="encarte" style="background:linear-gradient(135deg,#820ad1,#581c87)"><span class="ini">NC</span><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v10M15 9.5c-.6-1-1.7-1.5-3-1.5-1.7 0-3 .9-3 2.2 0 3 6 1.7 6 4.3 0 1.3-1.3 2.5-3 2.5-1.3 0-2.4-.5-3-1.5"/></svg></span><span class="badge wait">MAPEADA</span></div>
+<div class="cbody"><h3>Nubank Cripto</h3><p>Compra de cripto dentro do app Nubank — o mais simples, não o mais barato.</p><p class="meta">Taxa de 0,6% a 0,8%.</p><p class="disc">Sem botão ainda: entra aqui só com link oficial confirmado.</p></div></article></div></section><section class="sec" id="seguro"><div class="shead"><h2>🛡️ Seguro de vida — só por indicação</h2><p>Vender seguro só pode corretor habilitado na SUSEP. A JLA indica e a corretora atende. Mapeado em 27/12/2026, sem cadastro por enquanto.</p></div><div class="grid"><article class="card" data-cat="seguro" data-search="corretora amor à vida indicação de seguro de vida com pessoa física aceita. r$ 100 por vida fechada, via pix — confirmar regulamento antes de cadastrar.">
+<div class="encarte" style="background:linear-gradient(135deg,#be123c,#fb7185)"><span class="ini">AV</span><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 5-3.2 8.4-7 10-3.8-1.6-7-5-7-10V6l7-3zM9 12l2 2 4-4"/></svg></span><span class="badge wait">MAPEADA</span></div>
+<div class="cbody"><h3>Corretora Amor à Vida</h3><p>Indicação de seguro de vida com pessoa física aceita.</p><p class="meta">R$ 100 por vida fechada, via Pix — confirmar regulamento antes de cadastrar.</p><p class="disc">Sem botão ainda: entra aqui só com link oficial confirmado.</p></div></article><article class="card" data-cat="seguro" data-search="full life indicação de seguro de vida com atendimento da corretora. até 30% da primeira fatura, pagamento em até 30 dias após a confirmação.">
+<div class="encarte" style="background:linear-gradient(135deg,#0f766e,#22c55e)"><span class="ini">FL</span><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 5-3.2 8.4-7 10-3.8-1.6-7-5-7-10V6l7-3zM9 12l2 2 4-4"/></svg></span><span class="badge wait">MAPEADA</span></div>
+<div class="cbody"><h3>Full Life</h3><p>Indicação de seguro de vida com atendimento da corretora.</p><p class="meta">Até 30% da primeira fatura, pagamento em até 30 dias após a confirmação.</p><p class="disc">Sem botão ainda: entra aqui só com link oficial confirmado.</p></div></article><article class="card" data-cat="seguro" data-search="rev seguros indicação de seguro com recompensa por fechamento. r$ 50 por seguro fechado, via pix — confirmar regulamento vigente.">
+<div class="encarte" style="background:linear-gradient(135deg,#1d4ed8,#38bdf8)"><span class="ini">RV</span><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 5-3.2 8.4-7 10-3.8-1.6-7-5-7-10V6l7-3zM9 12l2 2 4-4"/></svg></span><span class="badge wait">MAPEADA</span></div>
+<div class="cbody"><h3>Rev Seguros</h3><p>Indicação de seguro com recompensa por fechamento.</p><p class="meta">R$ 50 por seguro fechado, via Pix — confirmar regulamento vigente.</p><p class="disc">Sem botão ainda: entra aqui só com link oficial confirmado.</p></div></article></div></section><section class="sec" id="investimentos"><div class="shead"><h2>🎯 Investimentos por prazo</h2><p>Organização simples, sem promessa de ganho. Reserva e contas primeiro; renda variável só com dinheiro que não fará falta.</p></div><div class="grid"><article class="card" data-cat="investimentos" data-search="curto prazo — reserva liquidez diária e baixo risco: tesouro selic, cdb de liquidez diária ou fundo di. objetivo: não perder e poder sacar quando precisar.">
+<div class="encarte" style="background:linear-gradient(135deg,#16a34a,#0f766e)"><span class="ini">CP</span><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5l3 2"/></svg></span><span class="badge ok">PLANO</span></div>
+<div class="cbody"><h3>Curto prazo — reserva</h3><p>Liquidez diária e baixo risco: Tesouro Selic, CDB de liquidez diária ou fundo DI.</p><p class="meta">Objetivo: não perder e poder sacar quando precisar.</p><p class="disc">Sem botão ainda: entra aqui só com link oficial confirmado.</p></div></article><article class="card" data-cat="investimentos" data-search="médio prazo — metas 1 a 5 anos renda fixa com vencimento casado com a data da meta: cdb, lci/lca ou tesouro. confira vencimento, carência e imposto antes de aplicar.">
+<div class="encarte" style="background:linear-gradient(135deg,#2563eb,#7c3aed)"><span class="ini">MP</span><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg></span><span class="badge ok">PLANO</span></div>
+<div class="cbody"><h3>Médio prazo — metas 1 a 5 anos</h3><p>Renda fixa com vencimento casado com a data da meta: CDB, LCI/LCA ou Tesouro.</p><p class="meta">Confira vencimento, carência e imposto antes de aplicar.</p><p class="disc">Sem botão ainda: entra aqui só com link oficial confirmado.</p></div></article><article class="card" data-cat="investimentos" data-search="longo prazo — patrimônio diversificação com ações, fiis e etfs, sabendo que oscila. só dinheiro que não fará falta. retorno não é garantido.">
+<div class="encarte" style="background:linear-gradient(135deg,#111827,#b45309)"><span class="ini">LP</span><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg></span><span class="badge ok">PLANO</span></div>
+<div class="cbody"><h3>Longo prazo — patrimônio</h3><p>Diversificação com ações, FIIs e ETFs, sabendo que oscila.</p><p class="meta">Só dinheiro que não fará falta. Retorno não é garantido.</p><p class="disc">Sem botão ainda: entra aqui só com link oficial confirmado.</p></div></article><article class="card" data-cat="investimentos" data-search="saque só na data certa depois que investiu, só tira na data correta do vencimento/carência combinada. tirar antes pode render menos, pagar ir maior ou ser impossível. só liquidez diária permite resgate a qualquer momento.">
+<div class="encarte" style="background:linear-gradient(135deg,#dc2626,#f97316)"><span class="ini">⚠</span><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5l3 2"/></svg></span><span class="badge skip">ATENÇÃO</span></div>
+<div class="cbody"><h3>Saque só na data certa</h3><p>Depois que investiu, só tira na data correta do vencimento/carência combinada.</p><p class="meta">Tirar antes pode render menos, pagar IR maior ou ser impossível. Só liquidez diária permite resgate a qualquer momento.</p><p class="disc">Sem botão ainda: entra aqui só com link oficial confirmado.</p></div></article></div></section><section class="sec" id="pulados"><div class="shead"><h2>🚫 Pulados / bloqueados</h2><p>Registrado para não repetir. Só reabrir se o responsável pedir e a condição mudar.</p></div><div class="grid"><article class="card" data-cat="pulados" data-search="supersim multiplik indicação de empréstimo pessoal. pulada em 27/12/2026: conta existe, senha perdida e e-mail antigo; sem recuperar agora.">
+<div class="encarte" style="background:linear-gradient(135deg,#475569,#0f172a)"><span class="ini">SS</span><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M16 7c-.8-1.2-2.3-2-4-2-2.4 0-4 1.3-4 3.2 0 4.4 8.4 2.4 8.4 6.3 0 1.9-1.9 3.5-4.4 3.5-1.8 0-3.4-.8-4.2-2.1"/></svg></span><span class="badge skip">PULADO</span></div>
+<div class="cbody"><h3>SuperSim Multiplik</h3><p>Indicação de empréstimo pessoal.</p><p class="meta">Pulada em 27/12/2026: conta existe, senha perdida e e-mail antigo; sem recuperar agora.</p><p class="disc">Sem botão ainda: entra aqui só com link oficial confirmado.</p></div></article><article class="card" data-cat="pulados" data-search="modopag maquininha por indicação. cadastro parado antes de dados; página e contrato divergem — o contrato prevalece.">
+<div class="encarte" style="background:linear-gradient(135deg,#475569,#7c2d12)"><span class="ini">MO</span><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h18M3 7v10h18V7M3 7l2-3h14l2 3M7 15h4"/></svg></span><span class="badge skip">PULADO</span></div>
+<div class="cbody"><h3>modoPAG</h3><p>Maquininha por indicação.</p><p class="meta">Cadastro parado antes de dados; página e contrato divergem — o contrato prevalece.</p><p class="disc">Sem botão ainda: entra aqui só com link oficial confirmado.</p></div></article><article class="card" data-cat="pulados" data-search="cityads rede cpa de finanças e e-commerce. site fora do ar na verificação de 27/12/2026.">
+<div class="encarte" style="background:linear-gradient(135deg,#475569,#164e63)"><span class="ini">CI</span><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3z"/></svg></span><span class="badge skip">PULADO</span></div>
+<div class="cbody"><h3>CityAds</h3><p>Rede CPA de finanças e e-commerce.</p><p class="meta">Site fora do ar na verificação de 27/12/2026.</p><p class="disc">Sem botão ainda: entra aqui só com link oficial confirmado.</p></div></article><article class="card" data-cat="pulados" data-search="cuponomia cashback e cupons. conta vinculada ao google encerrada/bloqueada em 25/12/2026. sem conta duplicada.">
+<div class="encarte" style="background:linear-gradient(135deg,#475569,#065f46)"><span class="ini">CP</span><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1 13H6L5 8zM9 8V6a3 3 0 0 1 6 0v2"/></svg></span><span class="badge skip">PULADO</span></div>
+<div class="cbody"><h3>Cuponomia</h3><p>Cashback e cupons.</p><p class="meta">Conta vinculada ao Google encerrada/bloqueada em 25/12/2026. Sem conta duplicada.</p><p class="disc">Sem botão ainda: entra aqui só com link oficial confirmado.</p></div></article><article class="card" data-cat="pulados" data-search="sumup maquininha por indicação, só para clientes no app. pulada a pedido do responsável. não reabrir sem ele pedir.">
+<div class="encarte" style="background:linear-gradient(135deg,#475569,#111827)"><span class="ini">SU</span><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h18M3 7v10h18V7M3 7l2-3h14l2 3M7 15h4"/></svg></span><span class="badge skip">PULADO</span></div>
+<div class="cbody"><h3>SumUp</h3><p>Maquininha por indicação, só para clientes no app.</p><p class="meta">Pulada a pedido do responsável. Não reabrir sem ele pedir.</p><p class="disc">Sem botão ainda: entra aqui só com link oficial confirmado.</p></div></article><article class="card" data-cat="pulados" data-search="méliuz cashback sem entrada google no site. clube de criadores exige cnpj ativo; conta comum possível depois, com senha definida pelo responsável.">
+<div class="encarte" style="background:linear-gradient(135deg,#475569,#581c87)"><span class="ini">MÉ</span><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1 13H6L5 8zM9 8V6a3 3 0 0 1 6 0v2"/></svg></span><span class="badge skip">PULADO</span></div>
+<div class="cbody"><h3>Méliuz</h3><p>Cashback sem entrada Google no site.</p><p class="meta">Clube de Criadores exige CNPJ ativo; conta comum possível depois, com senha definida pelo responsável.</p><p class="disc">Sem botão ainda: entra aqui só com link oficial confirmado.</p></div></article></div></section>
+</div>
+
+<section class="sec" aria-label="Como são os trâmites">
+<div class="shead"><h2>Como são os trâmites</h2><p>Quem apresenta o quê, sem surpresa: dado de identidade só na tela oficial da instituição — nunca nesta página.</p></div>
+<div class="steps">
+<div class="step"><span class="num">1</span><h3>Você escolhe</h3><p>Solicitar empréstimo ou Solicitar cartão, nos botões no topo.</p></div>
+<div class="step"><span class="num">2</span><h3>Você escolhe o banco</h3><p>Entre as múltiplas opções, clica e vai para a página oficial dele.</p></div>
+<div class="step"><span class="num">3</span><h3>Banco analisa seu CPF</h3><p>Você digita o CPF lá; condições, CET, parcela, total, prazo e contrato no canal oficial.</p></div>
+<div class="step"><span class="num">4</span><h3>Você decide</h3><p>Só contrata se fizer sentido. Sem taxa antecipada, sem pressão.</p></div>
+</div>
+</section>
+
+<section class="legal" id="legal" aria-label="Informações legais">
+<h2>Informações do proprietário e legalidade</h2>
+<p><strong>Proprietário:</strong> Jhonathan Lopes Américo — JLA NEGÓCIOS E OUTROS, pessoa física. Loja oficial: <a href="https://is.gd/jlanegocios">is.gd/jlanegocios</a> · Grupo de ofertas: <a href="https://chat.whatsapp.com/GuxktMiqsMME8ND1HYLu7q">chat.whatsapp.com/GuxktMiqsMME8ND1HYLu7q</a></p>
+<p><strong>O que a JLA faz:</strong> divulgação e indicação de produtos e serviços de parceiros afiliados. A JLA não é banco, não é correspondente bancário, não é corretora autorizada, não empresta dinheiro, não emite cartão, não vende seguro e não faz análise de crédito.</p>
+<p><strong>Transparência de afiliado:</strong> links marcados como divulgação/indicação podem gerar comissão da instituição para a JLA, sem custo extra pra você — o cliente paga R$ 0 à JLA.</p>
+<p><strong>Sem promessa:</strong> aprovação, limite, taxa, desconto, ganho e “nome limpo” nunca são prometidos. Compare CET + parcela + total + prazo antes de contratar. Serviço para maiores de 18 anos.</p>
+<p><strong>Investimento tem data:</strong> depois que investiu, só tira na data correta do vencimento/carência. Antes pode render menos, pagar IR maior ou ser impossível. Cripto não tem FGC e oscila forte.</p>
+<p><strong>Privacidade (LGPD):</strong> esta página não coleta nome, WhatsApp, e-mail nem CPF e não envia dado nenhum para a Janaína ou para a JLA. CPF e documentos você digita só na página/app oficial do banco escolhido. A Janaína, atendente virtual declarada da JLA, só avisa internamente se o funil fechou ou não, para controle de comissão — sem dado pessoal seu. A JLA nunca pede senha de banco nem cobra taxa antecipada.</p>
+<p><strong>Canais oficiais:</strong> somente os links divulgados pela JLA NEGÓCIOS E OUTROS. Outras empresas com sigla JLA não têm ligação com esta loja. Serasa, Acordo Certo e QueroQuitar não têm afiliação aberta para pessoa física: negociação só no canal oficial deles, grátis.</p>
+</section>
+</main>
+
+<footer><div class="in">
+<strong style="color:#fff">Jhonathan Lopes Américo — JLA NEGÓCIOS E OUTROS</strong>
+<div class="social">
+<a href="https://is.gd/jlanegocios" target="_blank" rel="noopener">Loja oficial</a>
+<a href="https://chat.whatsapp.com/GuxktMiqsMME8ND1HYLu7q" target="_blank" rel="noopener">Grupo WhatsApp</a>
+<a href="https://www.instagram.com/lopesamerico06/" target="_blank" rel="noopener">Instagram @lopesamerico06</a>
+<a href="https://www.threads.com/@lopesamerico06" target="_blank" rel="noopener">Threads @lopesamerico06</a>
+<a href="https://www.facebook.com/jhonathan.lopes.americo" target="_blank" rel="noopener">Facebook @lopesamerico06</a>
+<a href="https://br.pinterest.com/lopesamerico06/" target="_blank" rel="noopener">Pinterest @lopesamerico06</a>
+<a href="https://www.youtube.com/@lopesamerico" target="_blank" rel="noopener">YouTube @lopesamerico</a>
+<a href="https://is.gd/jlanegocioskwai" target="_blank" rel="noopener">Kwai @lopesamerico</a>
+<a href="https://www.threads.com/@lopesamerico06/post/DhdSniqTN8B" target="_blank" rel="noopener">Vídeo da simulação</a>
+</div>
+<p>Divulgação de parceiros afiliados: a JLA pode ganhar comissão, sem custo extra pra você. Não somos banco, correspondente bancário nem corretora autorizada. Sem promessa de aprovação, limite, desconto ou ganho. Maiores de 18 anos. Atualizado em 30/12/2026.</p>
+</div></footer>
+
+<script>
+var filtro='todos';
+function aplicar(){
+  var q=document.getElementById('busca').value.trim().toLowerCase(),vis=0;
+  document.querySelectorAll('.card').forEach(function(c){
+    var cats={emprestimo:['credito','pendentes'],cartao:['contas','corretoras']}; var ok=(filtro==='todos'||(cats[filtro]?cats[filtro].indexOf(c.dataset.cat)>-1:c.dataset.cat===filtro))&&(!q||c.dataset.search.indexOf(q)>-1);
+    c.style.display=ok?'':'none'; if(ok)vis++;
+  });
+  document.querySelectorAll('.sec').forEach(function(s){
+    if(!s.querySelector('.card'))return;
+    var any=[].some.call(s.querySelectorAll('.card'),function(c){return c.style.display!=='none'});
+    s.style.display=any?'':'none';
+  });
+  document.getElementById('empty').style.display=vis?'none':'block';
+}
+document.getElementById('busca').addEventListener('input',aplicar);
+document.getElementById('chips').addEventListener('click',function(e){
+  if(!e.target.classList.contains('chip'))return;
+  filtro=e.target.dataset.f;
+  document.querySelectorAll('.chip').forEach(function(c){c.classList.toggle('on',c===e.target)});
+  aplicar();
+});
+function escolher(tipo){
+  filtro=tipo;
+  document.querySelectorAll('.chip').forEach(function(c){c.classList.remove('on')});
+  var box=document.getElementById('instituicoes'); box.hidden=false;
+  document.getElementById('tituloOpcoes').textContent = tipo==='emprestimo' ? '💰 Solicitar empréstimo — escolha o banco / instituição' : '💳 Solicitar cartão — escolha o banco / instituição';
+  aplicar(); box.scrollIntoView({behavior:'smooth'});
+}
+document.getElementById('btnEmprestimo').addEventListener('click',function(){escolher('emprestimo')});
+document.getElementById('btnCartao').addEventListener('click',function(){escolher('cartao')});
+</script>
+</body>
+</html>
